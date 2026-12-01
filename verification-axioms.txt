@@ -1,0 +1,38 @@
+RW1274.weighted_completion_bound (p : RW1274.Parameters) {N : ℕ} (I : RW1274.Input (Fin N))
+  (E : RW1274.Execution I p.R p.D) (O : RW1274.OfflineSchedule I) {V : ℝ} (hV : O.CostAtMost V) (j : Fin N) :
+  I.weight j * E.finish j ≤ p.R * V
+RW1274.weighted_completion_bound
+  RW1274.parameters : ∀ (I : RW1274.Input (Fin ?m.1)) (E : RW1274.Execution I RW1274.parameters.R RW1274.parameters.D)
+  (O : RW1274.OfflineSchedule I) {V : ℝ},
+  O.CostAtMost V → ∀ (j : Fin ?m.1), I.weight j * E.finish j ≤ RW1274.parameters.R * V
+RW1274.rw_competitive (p : RW1274.Parameters) : RW1274.UpperBound p
+def RW1274.UpperBound : RW1274.Parameters → Prop :=
+fun p =>
+  ∀ (N : ℕ) (I : RW1274.Input (Fin N)) (E : RW1274.Execution I p.R p.D) (O : RW1274.OfflineSchedule I) (V : ℝ),
+    O.CostAtMost V → ∀ (j : Fin N), I.weight j * E.finish j ≤ p.R * V
+'RW1274.weighted_completion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.rw_competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.parameters_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.n_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.event_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.one_completion_before_last_interruption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Execution.Contiguous.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.OfflineSchedule.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Execution.exists_maximal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.three_heavy_jobs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.lightest_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Block.property_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Block.first_arrival_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.finite_parent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.WaitingEpisode.stop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Block.light_prior_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Block.medium_prior_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.JoinedEpisodes.stop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.JoinedEpisodes.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.heavy_prior_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Parameters.six_job_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.Parameters.final_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.earlier_completion_case_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.final_chain_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

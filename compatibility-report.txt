@@ -1,0 +1,48 @@
+RW1274 compatibility with Lean and Mathlib 4.36.0
+Checked on 1 December 2026, Windows x86_64.
+
+RESULT
+The full project compiles with Lean 4.36.0 and Mathlib v4.36.0 after
+one added proof line. No theorem statements or mathematical assumptions changed.
+
+REQUIRED CHANGES
+- lean-toolchain: leanprover/lean4:v4.34.0 -> leanprover/lean4:v4.36.0.
+- lakefile.toml: Mathlib revision v4.34.0 -> v4.36.0.
+- lake-manifest.json: regenerated to pin Mathlib and its eight dependencies.
+  Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+- RW1274/Parameters.lean, line 50: add
+      apply Continuous.continuousOn
+  immediately before `unfold polynomial` in the proof of parameters_exist.
+  The original `fun_prop` proof for continuity on the interval exceeded
+  the default 200000-heartbeat limit on 4.36.0. Proving global continuity
+  first makes it pass with the normal limit. No limits were increased.
+
+DOCUMENTATION AND RECORDS
+- Updated README version references to 4.36.0.
+- Refreshed verification-build.txt and verification-axioms.txt.
+- Included upgrade-4.36.patch for the source, version, manifest, and README changes.
+
+VALIDATION
+- lake build: exit code 0; completed successfully (3336 jobs).
+- lake env lean Audit.lean: exit code 0.
+- All 26 audited declarations use only propext, Classical.choice, and Quot.sound.
+- The audit output, including the final theorem statements, is identical
+  to the archived 4.34.0 output after normalizing line endings.
+- Of the 37 Lean source files, only Parameters.lean changed: one added line.
+- No sorry, admit, or custom axiom was introduced.
+- All nine checked-out dependency commits match the new manifest.
+- All 45 original project files still match their pre-test SHA-256 hashes.
+
+REMAINING WARNINGS
+Basic.lean and Parameters.lean import Mathlib modules from the older file
+format. Lean recommends adopting its newer module format. These warnings
+do not prevent compilation; that broader conversion is not required for
+this compatibility update.
+
+ARCHIVE CONTENTS
+Source, documentation, exact version pins, and verification logs only.
+Mathlib, compiled files, and download caches are excluded.
+Extract the archive and open its rw1274 folder. The README contains build
+instructions. Dependencies can be fetched again using the pinned versions.
+
+The original project was not modified. The upgraded copy has not been published.

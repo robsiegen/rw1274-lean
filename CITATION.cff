@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite this formalization and the paper whose upper bound it verifies."
+type: software
+title: "RW1274: Lean formalization of the weighted makespan upper bound"
+authors:
+  - family-names: "van Stee"
+    given-names: "Rob"
+version: 0.2.0
+date-released: 2026-12-01
+license: Apache-2.0
+keywords:
+  - Lean
+  - formal verification
+  - online scheduling
+  - weighted makespan
+references:
+  - type: article
+    title: "Minimizing the Weighted Makespan with Restarts on a Single Machine"
+    authors:
+      - family-names: "Amouzandeh"
+        given-names: "Aflatoun"
+      - family-names: "Jansen"
+        given-names: "Klaus"
+      - family-names: "Pirotton"
+        given-names: "Lis"
+      - family-names: "van Stee"
+        given-names: "Rob"
+      - family-names: "Wambsganz"
+        given-names: "Corinna"
+    year: 2025
+    doi: "10.48550/arXiv.2510.09589"
+    url: "https://arxiv.org/abs/2510.09589"

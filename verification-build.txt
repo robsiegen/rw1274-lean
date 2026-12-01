@@ -1,0 +1,62 @@
+Verification date: 2026-12-01
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib tag: v4.36.0
+Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Command: lake build
+Exit code: 0
+
+⚠ [2429/2509] Replayed RW1274.Basic
+warning: RW1274\Basic.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FunProp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2430/2509] Ran RW1274.Basic:irArts
+warning: RW1274\Basic.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FunProp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RW1274\Basic.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3284/3336] Built RW1274.JoinedEpisodes (13s)
+⚠ [3286/3336] Built RW1274.Parameters (23s)
+warning: RW1274\Parameters.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3287/3336] Ran RW1274.Parameters:irArts
+warning: RW1274\Parameters.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3288/3336] Built RW1274.HeadEpisode (20s)
+✔ [3290/3336] Built RW1274.Arithmetic (21s)
+✔ [3292/3336] Built RW1274.Block (17s)
+✔ [3294/3336] Built RW1274.HeavyCount (17s)
+✔ [3296/3336] Built RW1274.CaseBounds (17s)
+✔ [3298/3336] Built RW1274.BlockBounds (17s)
+✔ [3300/3336] Built RW1274.MaximalBlock (17s)
+✔ [3302/3336] Built RW1274.LightSuffix (17s)
+✔ [3304/3336] Built RW1274.CaseAnalysis (17s)
+✔ [3306/3336] Built RW1274.NoCompletion (15s)
+✔ [3308/3336] Built RW1274.Normalization (15s)
+✔ [3310/3336] Built RW1274.LightestSetup (15s)
+✔ [3312/3336] Built RW1274.Assembly (12s)
+✔ [3314/3336] Built RW1274.FinalReduction (13s)
+✔ [3316/3336] Built RW1274.LightestReduction (25s)
+✔ [3318/3336] Built RW1274.PriorEpisode (12s)
+✔ [3320/3336] Built RW1274.LightPriorCase (10s)
+✔ [3322/3336] Built RW1274.MediumPriorCase (9.4s)
+✔ [3324/3336] Built RW1274.PriorAssembly (7.1s)
+✔ [3326/3336] Built RW1274.JoinedClassification (14s)
+✔ [3328/3336] Built RW1274.PriorCount (12s)
+✔ [3330/3336] Built RW1274.HeavyPriorCase (16s)
+✔ [3332/3336] Built RW1274.Final (12s)
+✔ [3334/3336] Built RW1274 (12s)
+Build completed successfully (3336 jobs).
