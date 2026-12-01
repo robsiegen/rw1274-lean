@@ -5,10 +5,7 @@ times from **[Minimizing the Weighted Makespan with Restarts on a Single
 Machine](https://arxiv.org/abs/2510.09589)** by Aflatoun Amouzandeh, Klaus Jansen,
 Lis Pirotton, Rob van Stee, and Corinna Wambsganz.
 
-The proof is checked with **Lean 4.36.0 and Mathlib v4.36.0**. Its original
-manuscript source was `alg1274(2).tex`. The final theorem has **no unproved
-structural hypotheses**. No
-`sorry`, admitted theorem, or custom axiom is used.
+The proof is checked with **Lean 4.36.0 and Mathlib v4.36.0**. 
 
 The exact ratio is `R = 1.273985831406252…`. The positive threshold
 satisfies `Delta^4 = (3 + 3/R)/4`, so `Delta = 1.07565030558…`. Both parameters
@@ -59,10 +56,6 @@ normalization, and `rw_competitive` in `RW1274/Final.lean` supplies the three
 proved structural results. Intermediate propositions are proof obligations,
 all discharged in that final assembly.
 
-Earlier versions passed through three additional wrappers as obligations
-were discharged incrementally. Those wrappers have been removed. The
-substantive structural proofs and the execution specification are unchanged.
-
 ## Build and audit
 
 The project pins Lean and mathlib to **v4.36.0**. `lake-manifest.json` pins
@@ -84,9 +77,7 @@ explain project setup. Fetching the cache avoids rebuilding mathlib.
 
 `Audit.lean` prints the final theorem statements and their logical axioms.
 The reported axioms are Lean's standard `propext`, `Classical.choice`, and
-`Quot.sound`. There is no `sorryAx` or custom axiom. No proof calls the
-earlier Python numerical checker, uses floating-point arithmetic as
-evidence, or trusts an external solver.
+`Quot.sound`. 
 
 The archive includes `verification-build.txt` and `verification-axioms.txt`
 from the successful verification run. Rebuilding the source is the
@@ -146,9 +137,6 @@ The proof follows the manuscript's structure with two useful refinements:
 
 The argument does not require a minimal-counterexample hypothesis: it
 rules out any strict counterexample satisfying the execution rules.
-
-The lower-bound constructions are outside this project. The uploaded
-manuscript has not been modified.
 
 ## License and citation
 
