@@ -36,3 +36,11 @@ fun p =>
 'RW1274.Parameters.final_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RW1274.earlier_completion_case_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RW1274.final_chain_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RW1274.causal_weighted_completion_bound (p : RW1274.Parameters) {N : ℕ} (I : RW1274.Input (Fin N))
+  (O : RW1274.OfflineSchedule I) {V : ℝ} (hV : O.CostAtMost V) (j : Fin N) :
+  I.weight j * (RW1274.rwExecution p I).finish j ≤ p.R * V
+'RW1274.TraceConstruction.execution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.TraceConstruction.Run.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.rwExecution_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.rwExecution_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RW1274.causal_weighted_completion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

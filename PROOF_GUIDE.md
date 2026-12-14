@@ -136,11 +136,21 @@ the intervening unit contributes at most 1/R.
 
 ## Scope of the formal result
 
-The final theorem assumes an `Execution` satisfying the local trace rules,
-including a finite trace and eventual completion of every job. The project
-does not construct such an execution from every input or prove that an
-operational implementation produces it. The supplied comments in
-`Model.lean` retain that distinction.
+[TraceConstruction.lean](RW1274/TraceConstruction.lean) builds a finite run
+by counting unfinished jobs and distinct future release times. Each step
+either completes a job or consumes a future release time. For an input of `N` jobs,
+the run has at most `2 * N` attempts in total, including interrupted attempts.
+
+[TraceValidity.lean](RW1274/TraceValidity.lean) proves that the run satisfies
+the local rules of `Execution`. [TraceCausality.lean](RW1274/TraceCausality.lean)
+shows that the observations through a time depend only on jobs released
+by then. A dispatch at that time is visible. Its finish is visible only
+if it has already occurred.
+
+[CausalFinal.lean](RW1274/CausalFinal.lean) applies `weighted_completion_bound`
+to the constructed execution. Its theorem `causal_weighted_completion_bound`
+takes the input and the offline comparison as arguments and constructs the
+online execution internally. The construction uses classical choice.
 
 Within that model, the structural reductions, case exhaustiveness, and
 numerical bounds are all proved. No competitive or block property is a

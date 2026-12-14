@@ -5,7 +5,7 @@ times from **[Minimizing the Weighted Makespan with Restarts on a Single
 Machine](https://arxiv.org/abs/2510.09589)** by Aflatoun Amouzandeh, Klaus Jansen,
 Lis Pirotton, Rob van Stee, and Corinna Wambsganz.
 
-The proof is checked with **Lean 4.36.0 and Mathlib v4.36.0**. 
+The project requires **Lean 4.36.0 and Mathlib v4.36.0**.
 
 The exact ratio is `R = 1.273985831406252…`. The positive threshold
 satisfies `Delta^4 = (3 + 3/R)/4`, so `Delta = 1.07565030558…`. Both parameters
@@ -26,7 +26,16 @@ for its rounded decimal presentation.
 
 ## Main theorems
 
-Open **`RW1274/Final.lean`** for the final statements:
+[CausalFinal.lean](RW1274/CausalFinal.lean) gives the bound for the execution
+constructed from the input. For every finite input of `N` jobs, `rwExecution`
+finishes all jobs in at most `2 * N` attempts. If two inputs agree on the
+labels, release times and weights of jobs released through a given time,
+`rwExecution_prefix` proves that their observed executions agree through
+that time. The theorem `causal_weighted_completion_bound` applies the exact
+competitive bound to this execution.
+
+[Final.lean](RW1274/Final.lean) proves the general result for every execution
+satisfying the local rules.
 
 - `weighted_completion_bound`: the exact algebraic competitive ratio, for
   any parameters satisfying the certified defining equations and enclosures.
@@ -68,10 +77,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-Extract the archive into a fresh directory, then open its `rw1274` folder
-as the project in VS Code. The included `lean-toolchain` selects
-Lean 4.36.0; no Lean 4.19 installation is needed. Keep `lakefile.toml` and
-`lake-manifest.json` with the source files so that mathlib matches Lean.
+Open the directory containing `lakefile.toml` as the project in VS Code.
+The included `lean-toolchain` selects Lean 4.36.0. The default build imports
+`RW1274.CausalFinal` and checks all four execution modules.
 The [Lean community project instructions](https://leanprover-community.github.io/install/project.html)
 explain project setup. Fetching the cache avoids rebuilding mathlib.
 
@@ -116,14 +124,15 @@ The execution definition contains only local rules. It does not assume a
 competitive bound, a lightest critical job, a block-size bound, an
 interruption-count bound, or any of the proof's history classifications.
 
-This is a proof about those mathematical executions. A computable scheduler
-implementation, or a separate construction and termination proof of its
-execution trace for every input, is not included. Arbitrary real data and
-the exact algebraic parameters are represented noncomputably, as usual in
-mathematical Lean developments.
+The general bound allows arbitrary tie breaking. The construction in
+[TraceConstruction.lean](RW1274/TraceConstruction.lean) selects the least
+job label among the heaviest available jobs. [TraceValidity.lean](RW1274/TraceValidity.lean)
+proves that the resulting run satisfies the execution rules.
+[TraceCausality.lean](RW1274/TraceCausality.lean) proves that future arrivals
+cannot affect the observed prefix. The construction uses noncomputable
+real arithmetic and classical choice.
 
-Equal-weight choices may be resolved arbitrarily. Heaviest starts handle
-simultaneous arrivals. An arrival exactly at the cutoff does not interrupt.
+Heaviest starts handle simultaneous arrivals. An arrival exactly at the cutoff does not interrupt.
 Completion-free intervals exclude their left endpoint; a completion at
 that endpoint may start a new episode.
 

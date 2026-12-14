@@ -8,8 +8,8 @@ to the certified parameter pair. `UpperBound` is printed so its quantifiers
 are visible. The remaining commands report the transitive logical axioms
 used by those theorems and representative proof components.
 
-This checks logical dependencies, not correspondence between the trace model
-and an operational scheduler. Review `Model.lean` for that specification.
+The last group checks the construction of the execution, the attempt bound,
+prefix consistency and the competitive bound for this execution.
 -/
 
 -- Final statements, with all hypotheses visible.
@@ -47,3 +47,11 @@ and an operational scheduler. Review `Model.lean` for that specification.
 #print axioms RW1274.Parameters.final_chain
 #print axioms RW1274.earlier_completion_case_bound
 #print axioms RW1274.final_chain_reduction
+
+-- The constructed execution for finite inputs.
+#check RW1274.causal_weighted_completion_bound
+#print axioms RW1274.TraceConstruction.execution_exists
+#print axioms RW1274.TraceConstruction.Run.prefix
+#print axioms RW1274.rwExecution_length
+#print axioms RW1274.rwExecution_prefix
+#print axioms RW1274.causal_weighted_completion_bound
