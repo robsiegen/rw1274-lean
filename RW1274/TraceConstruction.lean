@@ -122,6 +122,7 @@ def futureTimes (I : Input J) (U : Finset J) (t : ℝ) : Finset ℝ := by
   classical
   exact (U.image I.release).filter (fun u => t < u)
 
+omit [LinearOrder J] in
 theorem mem_futureTimes {I : Input J} {U : Finset J} {t u : ℝ} :
     u ∈ futureTimes I U t ↔ (∃ j ∈ U, I.release j = u) ∧ t < u := by
   classical
@@ -161,7 +162,7 @@ theorem Step.budget_decreases {I : Input J} {R D : ℝ} {U : Finset J}
     rw [Finset.card_erase_of_mem htime] at hh
     have hp : 0 < (futureTimes I U t).card := Finset.card_pos.mpr ⟨_, htime⟩
     unfold budget
-    simp only [remaining, hc, if_false] at *
+    simp only [remaining, hc, ite_false] at *
     omega
 
 /-- A finished run is a finite sequence of event steps with no jobs left.
@@ -197,6 +198,7 @@ theorem run_exists (I : Input J) (R D : ℝ) (U : Finset J) (t : ℝ) :
         exact ⟨a :: xs, Run.cons ha hx, by simp only [List.length_cons]; omega⟩
   exact aux (budget I U t) U t le_rfl
 
+omit [LinearOrder J] in
 theorem budget_le_two_card (I : Input J) (U : Finset J) (t : ℝ) :
     budget I U t ≤ 2 * U.card := by
   classical

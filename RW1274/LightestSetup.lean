@@ -1,6 +1,5 @@
 import RW1274.LightSuffix
 import RW1274.HeavyCount
-import RW1274.Predecessor
 
 /-! # Exact reductions for a last lighter job
 
@@ -125,28 +124,6 @@ theorem LightSuffix.heavy_data [Fintype J] (hV : O.CostAtMost V)
   have hm := mul_le_mul_of_nonneg_right (L.tail_heavy last hl) (O.finish_pos last).le
   rw [one_mul] at hm
   exact hm.trans (hV last)
-
-/-- Job 0 and all tail jobs count toward the three-heavy-job limit,
-leaving at most two jobs in the tail. -/
-theorem LightSuffix.size_le_two [Fintype J] (hV : O.CostAtMost V)
-    (hbad : p.R*V < E.finish z) : L.tail.size ≤ 2 := by
-  classical
-  have hw := L.zero_weight p O hV hbad
-  obtain ⟨_, _, _, _, hcard⟩ := L.heavy_data p O hV hbad
-  have hDR : 1/p.R ≤ 1/p.D :=
-    div_le_div_of_nonneg_left (by norm_num) p.D_pos p.D_lt_R.le
-  have hR1 : 1/p.R ≤ 1 := (div_le_iff₀ p.R_pos).2 (by linarith [p.R_gt_one])
-  have hsub : insert L.zeroAttempt.job L.tail.jobs ⊆
-      Finset.univ.filter (fun j => 1/p.R ≤ I.weight j) := by
-    intro j hj
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact hDR.trans hw
-    · exact hR1.trans (L.tail_heavy j hj)
-  have hh := (Finset.card_le_card hsub).trans hcard
-  rw [Finset.card_insert_of_notMem L.zero_not_tail, L.tail.card_jobs] at hh
-  omega
 
 /-- A job exceeding the rejection threshold cannot be waiting strictly
 before the end of an abandoned attempt. -/

@@ -7,7 +7,7 @@ noncomputable section
 namespace RW1274
 namespace TraceConstruction
 
-variable {J : Type*} [LinearOrder J]
+variable {J : Type*}
 
 structure Suffix (I : Input J) (R D : ℝ) (U : Finset J) (t : ℝ)
     (xs : List (Attempt J)) where
@@ -40,6 +40,8 @@ theorem Suffix.finish_after {I : Input J} {R D : ℝ} {U : Finset J}
   obtain ⟨a, ha, _, _, hf⟩ := S.final_attempt j hj
   rw [← hf]
   exact (S.clock a ha).trans_lt (S.duration a ha).1
+
+variable [LinearOrder J]
 
 /-- If a job is not retained by a step, it is the job just completed. -/
 theorem removed_job {U : Finset J} {a : Attempt J} {j : J}

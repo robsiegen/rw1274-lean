@@ -143,8 +143,13 @@ the run has at most `2 * N` attempts in total, including interrupted attempts.
 
 [TraceValidity.lean](RW1274/TraceValidity.lean) proves that the run satisfies
 the local rules of `Execution`. [TraceCausality.lean](RW1274/TraceCausality.lean)
-shows that the observations through a time depend only on jobs released
-by then. A dispatch at that time is visible. Its finish is visible only
+compares inputs with different job counts. `arrivalsThrough` records each
+released job's numeric label, release time and weight. Mapping labels from
+`Fin N` and `Fin M` to natural numbers preserves the tie-breaking order.
+Only the original jobs enter each run. The theorem `Run.prefix_labels`
+then applies `Run.prefix` to the two sets of active labels.
+
+A dispatch at the observation time is visible. Its finish is visible only
 if it has already occurred.
 
 [CausalFinal.lean](RW1274/CausalFinal.lean) applies `weighted_completion_bound`

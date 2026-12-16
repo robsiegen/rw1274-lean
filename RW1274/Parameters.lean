@@ -119,11 +119,6 @@ theorem D_cube_lt_R : p.D ^ 3 < p.R := by
   have hc : Dhi ^ 3 < Rlo := by norm_num [Dhi, Rlo]
   exact lt_of_le_of_lt hd (hc.trans_le p.R_lower)
 
-theorem q_zero_pos : 0 < q p.R 0 := by
-  unfold q
-  have : (1 : ℝ) < 2 / p.R := (lt_div_iff₀ p.R_pos).2 (by linarith [p.R_lt_two])
-  linarith
-
 end Parameters
 
 end RW1274

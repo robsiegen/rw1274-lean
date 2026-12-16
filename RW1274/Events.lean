@@ -23,7 +23,6 @@ namespace RW1274
 inductive Event where
   | interrupt
   | complete
-  deriving DecidableEq, Repr
 
 def interruptions : List Event → ℕ
   | [] => 0
@@ -111,12 +110,6 @@ theorem credit_eq_sum (R : ℝ) (es : List Event) :
       exact hs _
     | complete => simp [credit, completionDelays, ih, add_comm]
 
-theorem completionDelays_length (es : List Event) :
-    (completionDelays es).length = completions es := by
-  induction es with
-  | nil => rfl
-  | cons e es ih => cases e <;> simp [completionDelays, completions, ih]
-
 /-- The exact order-sensitive bound from the manuscript. -/
 theorem event_bound {R a t : ℝ} {es : List Event} (hR : 0 < R)
     (h : Reach R a es t) :
@@ -132,11 +125,6 @@ theorem event_bound_strict {R a t : ℝ} {es : List Event} (hR : 0 < R)
       ((completionDelays es).map (fun d => 1 / R ^ d)).sum := by
   simpa [bound_decomposition, credit_eq_sum] using reach_lt_bound hR h hi
 
-theorem credit_nonneg {R : ℝ} (hR : 0 < R) (es : List Event) : 0 ≤ credit R es := by
-  induction es with
-  | nil => simp [credit]
-  | cons e es ih => cases e <;> simp only [credit] <;> positivity
-
 theorem credit_le_completions {R : ℝ} (hR : 1 ≤ R) (es : List Event) :
     credit R es ≤ completions es := by
   induction es with
@@ -149,19 +137,6 @@ theorem credit_le_completions {R : ℝ} (hR : 1 ≤ R) (es : List Event) :
       apply (div_le_iff₀ (show 0 < R by linarith)).2
       have hnonneg : (0 : ℝ) ≤ completions es := Nat.cast_nonneg _
       nlinarith
-
-theorem credit_zero_of_no_completions {R : ℝ} (hR : 1 ≤ R) {es : List Event}
-    (hc : completions es = 0) : credit R es = 0 := by
-  have h := credit_le_completions hR es
-  rw [hc, Nat.cast_zero] at h
-  exact le_antisymm h (credit_nonneg (by linarith) es)
-
-/-- Without completions the credit vanishes, leaving only iterates of q. -/
-theorem no_completion_bound {R a t : ℝ} {es : List Event} (hR : 1 ≤ R)
-    (h : Reach R a es t) (hc : completions es = 0) : t ≤ n R (interruptions es) a := by
-  have hb := reach_le_bound (show 0 < R by linarith) h
-  rw [bound_decomposition, credit_zero_of_no_completions hR hc, add_zero] at hb
-  exact hb
 
 /-- If the last event is an interruption, every earlier completion has
 at least one subsequent interruption. Its contribution is at most `1/R`.
@@ -176,8 +151,8 @@ theorem last_interruption_bound {R a t : ℝ} {es : List Event} (hR : 1 ≤ R)
   have hc := div_le_div_of_nonneg_right (credit_le_completions hR es) hr.le
   exact hb.trans_le (add_le_add_right hc _)
 
-/-- The frequently used one-completion specialization: regardless of the
-earlier event order, the completion contributes at most 1/R. -/
+/-- With one completion before the last interruption, its contribution
+is at most 1/R for every earlier event order. -/
 theorem one_completion_before_last_interruption {R a t : ℝ} {es : List Event}
     (hR : 1 ≤ R) (h : Reach R a (Event.interrupt :: es) t)
     (hc : completions es = 1) :

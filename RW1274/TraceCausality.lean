@@ -7,7 +7,7 @@ noncomputable section
 namespace RW1274
 namespace TraceConstruction
 
-variable {J : Type*} [LinearOrder J]
+variable {J : Type*}
 
 /-- The two unfinished sets have exactly the same released labeled jobs
 through H, with identical release times and weights. -/
@@ -22,6 +22,8 @@ theorem AgreeThrough.symm {I K : Input J} {U V : Finset J} {H : ℝ}
   obtain ⟨hj', hr'⟩ := (h.visible j).mpr ⟨hj, hr⟩
   obtain ⟨he, hw⟩ := h.data j hj' hr'
   exact ⟨he.symm, hw.symm⟩
+
+variable [LinearOrder J]
 
 /-- A dispatch by H determines the same dispatch time and job in both
 runs. Only data of jobs visible by H are used. -/
@@ -147,16 +149,142 @@ theorem Run.prefix {I K : Input J} {R D H t : ℝ} {U V : Finset J}
             have htailB' : Run K R D (remaining V b) a.finish ys := by
               rw [he]; exact htailB
             have hobs := ih htailB' htailAgree
-            simp [observe, hstart, hstartB, hend, hendB, hs, hj, he, hobs]
+            simp [observe, hstartB, hendB, hs, hj, he, hobs]
           · have hendB : ¬ b.finish ≤ H := by
               intro hbH
               exact hend ((hb.end_le ha h.symm hs.symm hj.symm hbH).trans hbH)
-            simp [observe, hstart, hstartB, hend, hendB, hs, hj]
+            simp [observe, hstartB, hend, hendB, hs, hj]
         · have hstartB : ¬ b.start ≤ H := by
             intro hbH
             obtain ⟨hs, _⟩ := hb.dispatch_agrees ha h.symm hbH
             exact hstart (hs ▸ hbH)
           simp [observe, hstart, hstartB]
+
+/-! ### Comparing runs on different numbers of jobs
+
+The numeric label of a job is persistent across inputs. Only the jobs
+released by the horizon enter the hypothesis. In particular, the number
+of jobs still to arrive need not be known. -/
+
+/-- The labels, release times and weights revealed at or before `H`. -/
+def arrivalsThrough {N : ℕ} (H : ℝ) (I : Input (Fin N)) : Set (ℕ × ℝ × ℝ) :=
+  {x | ∃ j, I.release j ≤ H ∧ (j.val, I.release j, I.weight j) = x}
+
+/-- Keep the entire observation, forgetting only the bound on each label. -/
+def observeLabels {N : ℕ} (H : ℝ) (xs : List (Attempt (Fin N))) :
+    List (ℕ × ℝ × Option ℝ) :=
+  (observe H xs).map fun x => (x.1.val, x.2)
+
+section
+variable {N M : ℕ}
+
+/- The common label type for Run.prefix is ℕ. The active set is always
+the image of the original set, so values outside Fin N are never used. -/
+private def natInput (I : Input (Fin N)) : Input ℕ where
+  release i := if h : i < N then I.release ⟨i, h⟩ else 0
+  weight i := if h : i < N then I.weight ⟨i, h⟩ else 1
+  release_nonneg i := by
+    split
+    · exact I.release_nonneg _
+    · exact le_rfl
+  weight_pos i := by
+    split
+    · exact I.weight_pos _
+    · exact zero_lt_one
+
+private theorem nat_release (I : Input (Fin N)) (j : Fin N) :
+    (natInput I).release j.val = I.release j := by simp [natInput, j.isLt]
+
+private theorem nat_weight (I : Input (Fin N)) (j : Fin N) :
+    (natInput I).weight j.val = I.weight j := by simp [natInput, j.isLt]
+
+private def natAttempt (a : Attempt (Fin N)) : Attempt ℕ :=
+  ⟨a.job.val, a.start, a.finish⟩
+
+private theorem Step.natLabels {I : Input (Fin N)} {R D t : ℝ}
+    {U : Finset (Fin N)} {a : Attempt (Fin N)} (h : Step I R D U t a) :
+    Step (natInput I) R D (U.image Fin.val) t (natAttempt a) := by
+  refine ⟨Finset.mem_image.mpr ⟨a.job, h.job_mem, rfl⟩, h.clock, ?_, ?_, ?_, ?_,
+    h.duration, ?_, ?_⟩
+  · simpa only [natAttempt, nat_release] using h.released
+  · intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
+    simpa only [natAttempt, nat_release] using h.earliest j hj
+  · intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
+    simpa only [natAttempt, nat_release, nat_weight] using h.heaviest j hj
+  · intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
+    simp only [natAttempt, nat_release, nat_weight]
+    exact h.tie j hj
+  · intro hs
+    obtain ⟨j, hj, he, hr⟩ := h.short hs
+    refine ⟨j.val, Finset.mem_image.mpr ⟨j, hj, rfl⟩, ?_⟩
+    simpa only [Eligible, natAttempt, nat_release, nat_weight] using And.intro he hr
+  · intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hi
+    simpa only [Eligible, natAttempt, nat_release, nat_weight] using h.first j hj
+
+private theorem Run.natLabels {I : Input (Fin N)} {R D t : ℝ}
+    {U : Finset (Fin N)} {xs : List (Attempt (Fin N))} (h : Run I R D U t xs) :
+    Run (natInput I) R D (U.image Fin.val) t (xs.map natAttempt) := by
+  classical
+  induction h with
+  | done t => simpa using (Run.done t : Run (natInput I) R D ∅ t [])
+  | @cons U t a xs hs _ ih =>
+    refine Run.cons hs.natLabels ?_
+    have hr : (remaining U a).image Fin.val = remaining (U.image Fin.val) (natAttempt a) := by
+      by_cases hc : a.Complete
+      · simp only [remaining, natAttempt, Attempt.Complete] at hc ⊢
+        simp [hc, Finset.image_erase Fin.val_injective]
+      · simp only [remaining, natAttempt, Attempt.Complete] at hc ⊢
+        simp [hc]
+    rw [hr] at ih
+    exact ih
+
+private theorem observe_nat (H : ℝ) (xs : List (Attempt (Fin N))) :
+    observe H (xs.map natAttempt) = observeLabels H xs := by
+  unfold observeLabels
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    by_cases hs : a.start ≤ H
+    · by_cases hf : a.finish ≤ H <;> simp [observe, natAttempt, hs, hf, ih]
+    · simp [observe, natAttempt, hs]
+
+private theorem match_arrival {I : Input (Fin N)} {K : Input (Fin M)} {H : ℝ}
+    (h : arrivalsThrough H I = arrivalsThrough H K) {i : ℕ}
+    (hi : i ∈ (Finset.univ : Finset (Fin N)).image Fin.val)
+    (hr : (natInput I).release i ≤ H) :
+    (i ∈ (Finset.univ : Finset (Fin M)).image Fin.val ∧ (natInput K).release i ≤ H) ∧
+    (natInput I).release i = (natInput K).release i ∧
+    (natInput I).weight i = (natInput K).weight i := by
+  obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi
+  rw [nat_release] at hr
+  have seen : (j.val, I.release j, I.weight j) ∈ arrivalsThrough H K := by
+    rw [← h]
+    exact ⟨j, hr, rfl⟩
+  obtain ⟨k, hk, he⟩ := seen
+  obtain ⟨hlabel, hdata⟩ := Prod.mk.inj he
+  obtain ⟨ht, hw⟩ := Prod.mk.inj hdata
+  refine ⟨⟨Finset.mem_image.mpr ⟨k, Finset.mem_univ _, hlabel⟩, ?_⟩, ?_, ?_⟩
+  · rwa [← hlabel, nat_release]
+  · rw [nat_release, ← hlabel, nat_release, ht]
+  · rw [nat_weight, ← hlabel, nat_weight, hw]
+
+/-- Prefix consistency for two runs with independently sized label types. -/
+theorem Run.prefix_labels {I : Input (Fin N)} {K : Input (Fin M)} {R D H t : ℝ}
+    {xs : List (Attempt (Fin N))} {ys : List (Attempt (Fin M))}
+    (hI : Run I R D Finset.univ t xs) (hK : Run K R D Finset.univ t ys)
+    (h : arrivalsThrough H I = arrivalsThrough H K) :
+    observeLabels H xs = observeLabels H ys := by
+  rw [← observe_nat, ← observe_nat]
+  apply hI.natLabels.prefix hK.natLabels
+  exact ⟨fun _ => ⟨fun hi => (match_arrival h hi.1 hi.2).1,
+                    fun hi => (match_arrival h.symm hi.1 hi.2).1⟩,
+         fun _ hi hr => (match_arrival h hi hr).2⟩
+
+end
 
 /-- A fixed choice of execution; causality is independent of the choice
 because every operational run has the same observed prefix. -/
@@ -171,11 +299,12 @@ theorem causalExecution_length {N : ℕ} (I : Input (Fin N)) (R D : ℝ) (hD : 1
     (causalExecution I R D hD).attempts.length ≤ 2 * N :=
   (Classical.choose_spec (execution_exists I R D hD)).2
 
-theorem causalExecution_prefix {N : ℕ} (I K : Input (Fin N)) (R D H : ℝ) (hD : 1 ≤ D)
-    (h : AgreeThrough I K Finset.univ Finset.univ H) :
-    observe H (causalExecution I R D hD).attempts =
-      observe H (causalExecution K R D hD).attempts :=
-  (causalExecution_run I R D hD).prefix (causalExecution_run K R D hD) h
+/-- Agreement of released jobs suffices even when the total job counts differ. -/
+theorem causalExecution_prefix {N M : ℕ} (I : Input (Fin N)) (K : Input (Fin M))
+    (R D H : ℝ) (hD : 1 ≤ D) (h : arrivalsThrough H I = arrivalsThrough H K) :
+    observeLabels H (causalExecution I R D hD).attempts =
+      observeLabels H (causalExecution K R D hD).attempts :=
+  (causalExecution_run I R D hD).prefix_labels (causalExecution_run K R D hD) h
 
 end TraceConstruction
 end RW1274

@@ -13,9 +13,9 @@ The project name RW1274 reflects the rounded label used in the paper; no
 separate rounded competitive bound is needed. To fix one certified pair,
 apply `weighted_completion_bound parameters`.
 
-All structural obligations are proved. As explained in `Model.lean`, the
-theorem assumes a trace satisfying `Execution`; constructing such a trace
-for every input is outside this project. See `PROOF_GUIDE.md` for a reading order.
+This theorem applies to any trace satisfying `Execution`. The construction
+in `TraceValidity.lean` supplies such a trace for every finite input.
+`CausalFinal.lean` combines the bound with the causality result.
 -/
 
 noncomputable section

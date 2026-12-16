@@ -28,11 +28,13 @@ for its rounded decimal presentation.
 
 [CausalFinal.lean](RW1274/CausalFinal.lean) gives the bound for the execution
 constructed from the input. For every finite input of `N` jobs, `rwExecution`
-finishes all jobs in at most `2 * N` attempts. If two inputs agree on the
-labels, release times and weights of jobs released through a given time,
-`rwExecution_prefix` proves that their observed executions agree through
-that time. The theorem `causal_weighted_completion_bound` applies the exact
-competitive bound to this execution.
+finishes all jobs in at most `2 * N` attempts.
+
+The two inputs in `rwExecution_prefix` can have different numbers of jobs.
+If the labels, release times and weights revealed through a given time
+agree, both executions have the same observed trace through that time.
+The theorem `causal_weighted_completion_bound` applies the exact competitive
+bound to the constructed execution.
 
 [Final.lean](RW1274/Final.lean) proves the general result for every execution
 satisfying the local rules.
@@ -75,6 +77,7 @@ directory in VS Code or run:
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean CheckPrefix.lean
 ```
 
 Open the directory containing `lakefile.toml` as the project in VS Code.
@@ -85,7 +88,10 @@ explain project setup. Fetching the cache avoids rebuilding mathlib.
 
 `Audit.lean` prints the final theorem statements and their logical axioms.
 The reported axioms are Lean's standard `propext`, `Classical.choice`, and
-`Quot.sound`. 
+`Quot.sound`.
+
+`CheckPrefix.lean` checks examples with different job counts, an empty
+input and a release exactly at the observation time.
 
 The archive includes `verification-build.txt` and `verification-axioms.txt`
 from the successful verification run. Rebuilding the source is the
@@ -98,7 +104,7 @@ authoritative check.
 | Parameters | Existence, certified enclosures, threshold inequalities | `Parameters.lean` |
 | Cutoff recurrence | Exact formula for `n_m`, monotonicity, interruption horizon | `Basic.lean` |
 | Event-order lemma | Contribution of each completion according to subsequent interruptions; strictness | `Events.lean`, `ExecutionEvents.lean` |
-| Offline bounds | Capacity of disjoint unit intervals; weighted and last-job lower bounds | `Offline.lean` |
+| Offline bounds | Capacity of disjoint unit intervals; weighted completion lower bounds | `Offline.lean` |
 | Critical block | Existence of a maximal block; separation and cardinality | `Block.lean`, `MaximalBlock.lean` |
 | Property 1 | Last lighter job, three-heavy-job bound, exhaustive predecessor cases | `LightSuffix.lean`, `HeavyCount.lean`, `LightestSetup.lean`, `LightestReduction.lean` |
 | Properties 2–5 | Early release, arrival start, preceding interruption, `2 <= k <= 9`, unfinished-heavy-job property | `BlockBounds.lean`, `Predecessor.lean` |

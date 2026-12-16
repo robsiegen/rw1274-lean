@@ -76,20 +76,6 @@ theorem OfflineSchedule.weighted_lower_bound (O : OfflineSchedule I)
       mul_le_mul_of_nonneg_right (hweight j hj) (O.finish_pos j).le
     _ ≤ B := hB j
 
-/-- Only the last selected job needs to meet the weight threshold. This is
-the form used when the normalized critical job is not last offline. -/
-theorem OfflineSchedule.last_weight_lower_bound (O : OfflineSchedule I)
-    {B r w : ℝ} (hB : O.CostAtMost B) (S : Finset J) (hs : S.Nonempty)
-    (hw : 0 ≤ w) (hr : ∀ j ∈ S, r ≤ I.release j)
-    (hlast : ∀ j ∈ S, (∀ i ∈ S, O.finish i ≤ O.finish j) → w ≤ I.weight j) :
-    w * (r + S.card) ≤ B := by
-  obtain ⟨j, hj, hmax, hlate⟩ := O.exists_late_job S hs hr
-  calc
-    w * (r + S.card) ≤ w * O.finish j := mul_le_mul_of_nonneg_left hlate hw
-    _ ≤ I.weight j * O.finish j :=
-      mul_le_mul_of_nonneg_right (hlast j hj hmax) (O.finish_pos j).le
-    _ ≤ B := hB j
-
 /-- If every selected job finishes by z, use their occupied processing
 time and a weight lower bound for z. Job z need not belong to S. -/
 theorem OfflineSchedule.before_job_lower_bound (O : OfflineSchedule I)

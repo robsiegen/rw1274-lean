@@ -49,6 +49,7 @@ prefix consistency and the competitive bound for this execution.
 #print axioms RW1274.final_chain_reduction
 
 -- The constructed execution for finite inputs.
+#check RW1274.rwExecution_prefix
 #check RW1274.causal_weighted_completion_bound
 #print axioms RW1274.TraceConstruction.execution_exists
 #print axioms RW1274.TraceConstruction.Run.prefix

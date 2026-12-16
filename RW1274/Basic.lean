@@ -97,11 +97,6 @@ theorem n_mono {R : ℝ} (hR : 0 < R) (m : ℕ) : Monotone (n R m) := by
   | zero => exact fun _ _ h => h
   | succ m ih => exact (q_mono hR).comp ih
 
-theorem n_strictMono {R : ℝ} (hR : 0 < R) (m : ℕ) : StrictMono (n R m) := by
-  induction m with
-  | zero => exact fun _ _ h => h
-  | succ m ih => exact (q_strictMono hR).comp ih
-
 theorem n_nonneg {R t : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) (ht : 0 ≤ t)
     (m : ℕ) : 0 ≤ n R m t := by
   induction m with
@@ -150,14 +145,6 @@ theorem n_growth_le_inverse {R t x : ℝ} (hR : 1 ≤ R) (hx : 0 ≤ x)
   rw [n_add]
   have := mul_le_mul_of_nonneg_right (inverse_power_le_inverse hR hm) hx
   simp only [div_eq_mul_inv, one_mul] at *
-  nlinarith
-
-theorem affine_bound {N N₀ D D₀ c α β t : ℝ}
-    (ht : 0 ≤ t) (hc : 0 ≤ c) (hN : N ≤ N₀ + α*t)
-    (hD : D₀ + β*t ≤ D) (hbase : N₀ ≤ c*D₀) (hslope : α ≤ c*β) :
-    N ≤ c*D := by
-  have hm := mul_le_mul_of_nonneg_right hslope ht
-  have hd := mul_le_mul_of_nonneg_left hD hc
   nlinarith
 
 theorem interruption_start_lt_T {R t u : ℝ} (hR : 1 < R)

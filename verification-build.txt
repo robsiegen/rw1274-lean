@@ -1,12 +1,11 @@
-Verification date: 2026-12-14
+RW1274   |   16 December 2026
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Mathlib tag: v4.36.0
-Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Mathlib v4.36.0   fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Base commit   5fc888ca1377a28d4dea8a8ec118fd045e8f7b63
 
-Command: lake build
-Exit code: 0
+lake build   |   exit 0
 
-⚠ [2434/2459] Replayed RW1274.Basic
+⚠ [2429/2475] Replayed RW1274.Basic
 warning: RW1274\Basic.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -18,7 +17,7 @@ warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FunProp` from package `mathl
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [2435/2459] Ran RW1274.Basic:irArts
+⚠ [2430/2475] Ran RW1274.Basic:irArts
 warning: RW1274\Basic.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -30,65 +29,20 @@ warning: RW1274\Basic.lean: imports `Mathlib.Tactic.FunProp` from package `mathl
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: RW1274\Basic.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3282/3344] Replayed RW1274.Parameters
+⚠ [3286/3344] Replayed RW1274.Parameters
 warning: RW1274\Parameters.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3283/3344] Ran RW1274.Parameters:irArts
+⚠ [3287/3344] Ran RW1274.Parameters:irArts
 warning: RW1274\Parameters.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3334/3344] Built RW1274.TraceConstruction (10s)
-warning: RW1274/TraceConstruction.lean:125:0: automatically included section variable(s) unused in theorem `RW1274.TraceConstruction.mem_futureTimes`:
-  [LinearOrder J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: RW1274/TraceConstruction.lean:164:30: `if_false` has been deprecated: Use `ite_false` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-warning: RW1274/TraceConstruction.lean:200:0: automatically included section variable(s) unused in theorem `RW1274.TraceConstruction.budget_le_two_card`:
-  [LinearOrder J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3336/3344] Built RW1274.TraceValidity (9.6s)
-warning: RW1274/TraceValidity.lean:37:0: automatically included section variable(s) unused in theorem `RW1274.TraceConstruction.Suffix.finish_after`:
-  [LinearOrder J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3338/3344] Built RW1274.TraceCausality (9.3s)
-warning: RW1274/TraceCausality.lean:18:0: automatically included section variable(s) unused in theorem `RW1274.TraceConstruction.AgreeThrough.symm`:
-  [LinearOrder J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: RW1274/TraceCausality.lean:150:27: This simp argument is unused:
-  hstart
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [observe, hstartB, hend, hendB, hs, hj, he, hobs]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: RW1274/TraceCausality.lean:150:44: This simp argument is unused:
-  hend
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [observe, hstart, hstartB, hendB, hs, hj, he, hobs]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: RW1274/TraceCausality.lean:154:27: This simp argument is unused:
-  hstart
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [observe, hstartB, hend, hendB, hs, hj]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [3340/3344] Built RW1274.CausalFinal (9.7s)
-info: RW1274/CausalFinal.lean:27:0: 'RW1274.TraceConstruction.execution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RW1274/CausalFinal.lean:28:0: 'RW1274.TraceConstruction.Run.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RW1274/CausalFinal.lean:29:0: 'RW1274.causal_weighted_completion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3342/3344] Built RW1274 (9.2s)
+✔ [3320/3344] Built RW1274.LightestSetup (29s)
+✔ [3322/3344] Built RW1274.LightestReduction (25s)
+✔ [3324/3344] Built RW1274.PriorEpisode (14s)
+✔ [3326/3344] Built RW1274.LightPriorCase (16s)
+✔ [3328/3344] Built RW1274.MediumPriorCase (18s)
+✔ [3330/3344] Built RW1274.PriorAssembly (13s)
+✔ [3332/3344] Built RW1274.JoinedClassification (16s)
+✔ [3334/3344] Built RW1274.PriorCount (14s)
+✔ [3336/3344] Built RW1274.HeavyPriorCase (16s)
+✔ [3338/3344] Built RW1274.Final (13s)
+✔ [3340/3344] Built RW1274.CausalFinal (13s)
+✔ [3342/3344] Built RW1274 (13s)
 Build completed successfully (3344 jobs).

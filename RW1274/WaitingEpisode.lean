@@ -75,11 +75,6 @@ theorem time_of_start {a : Attempt J} (ha : a ∈ E.attempts)
   · have hr := P.later_starts_on_arrival ha (lt_of_le_of_ne ht (Ne.symm he)) hs
     simp only [nodeTime, hr, max_eq_right ht]
 
-theorem first_time : P.nodeTime P.first.job = P.start := by
-  have hh := P.time_of_start P.first_mem P.first_start.ge
-    (P.first_start.le.trans P.start_le_stop)
-  exact hh.trans P.first_start
-
 theorem root_unique {j : J} (hj : j ∈ P.seen) (hr : P.nodeTime j = P.start) :
     j = P.first.job := by
   obtain ⟨a, ha, ht, hs, haj⟩ := P.mem_seen.mp hj

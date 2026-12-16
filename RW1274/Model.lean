@@ -55,24 +55,10 @@ structure Attempt (J : Type*) where
 Earlier abandoned attempts provide no credit toward completion. -/
 def Attempt.Complete {J : Type*} (a : Attempt J) : Prop := a.finish = a.start + 1
 
-/-- An execution is a detailed description of the processing of an input by the online algorithm RW.
-
-Note: The execution is not a schedule, but a trace of the algorithm's behavior.
-It records all attempts, their start and finish times, and the final completion times of jobs.
-The execution must satisfy several properties, including duration constraints,
-release time constraints, chronological order of attempts,
-and conditions for interruptions and missed interruptions.
-
-NOTE: This Lean project does not contain a description of the RW algorithm itself,
-but rather a formalization of its execution trace and properties. In particular,
-the execution model captures the behavior of the algorithm in terms of job attempts,
-completion times, and the conditions under which jobs are interrupted or completed.
-
-This project does NOT prove that the RW algorithm indeed corresponds to the Execution
-structure defined here, but rather provides a framework for analyzing the properties of such executions.
-For instance, it does not formally prove that the RW algorithm will always produce an execution in which
-all jobs are eventually completed, or any other properties of Execution defined below.
--/
+/-- An execution records the attempts and the final completion time of each
+job. The fields below specify the scheduling rules. `TraceValidity.lean`
+proves that the event-driven construction satisfies them for every finite
+input, and `CausalFinal.lean` applies the competitive bound to that run. -/
 structure Execution {J : Type*} (I : Input J) (R D : ℝ) where
   /-- Finite processing history, including abandoned and final attempts. -/
   attempts : List (Attempt J)
@@ -124,20 +110,6 @@ theorem OfflineSchedule.finish_pos {J : Type*} {I : Input J}
   have := O.released j
   have := I.release_nonneg j
   linarith
-
-/-- A local form of Observation 3, retaining the endpoint restrictions.
-If a job is released during an attempt but does not cause an interruption,
-then either the job is released at or after the cutoff time or its weight does not exceed
-D times the running job's weight. The hypotheses place the release strictly inside the attempt;
-arrivals exactly at its start or finish are handled by the execution rules themselves.
--/
-theorem Execution.arrival_after_cutoff_or_light {J : Type*} {I : Input J} {R D : ℝ}
-    (E : Execution I R D) {a : Attempt J} (ha : a ∈ E.attempts) {j : J}
-    (hstart : a.start < I.release j) (hend : I.release j < a.finish) :
-    q R a.start ≤ I.release j ∨ I.weight j ≤ D * I.weight a.job := by
-  by_cases h : I.release j < q R a.start
-  · exact Or.inr (E.no_missed_interruption a ha j hstart hend h)
-  · exact Or.inl (le_of_not_gt h)
 
 /-- All interruptions take place before time T. -/
 theorem Execution.interrupted_before_T {J : Type*} {I : Input J} {R D : ℝ}
